@@ -1,0 +1,5 @@
+- [x] Getting error when starting recording after I finish a recording. Error starting recording: Error: Only a single offscreen document may be created.
+- [x] Extension Icon REC Badge doesn't go away when recording stops. I think there needs to be some listener for when sharing tab/window/screen stops
+- [x] Tab Audio Recording Works when "Include System Audio" is checked. But only captures audio from the the tab. Also Entire Screen Recording doesnt capture any audio. Double check online if its possible to get entire system audio. Tab Audio record can suffice, but mention it in the UI if so
+- [x] Explictly mention in the UI that audio recording is only available for the tab. And remove the "Include System Audio" checkbox.
+- [x] Remove the options in "Record Source" Box. Add text explaining that Chrome will bring up a dialog to select the source (Tab/Window/Screen)

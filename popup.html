@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 350px;
+      padding: 20px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #8b5cf6;
+    }
+
+    .section {
+      margin-bottom: 15px;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #f8f9fa;
+    }
+
+    .section h3 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radio-item,
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      margin: 0;
+    }
+
+    .filename-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .record-btn {
+      background: #8b5cf6;
+      color: white;
+    }
+
+    .record-btn:hover {
+      background: #7c3aed;
+    }
+
+    .record-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .stop-btn {
+      background: #ea4335;
+      color: white;
+    }
+
+    .stop-btn:hover {
+      background: #d33b2c;
+    }
+
+    .status {
+      text-align: center;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .status.recording {
+      background: #e8f5e8;
+      color: #137333;
+      border: 1px solid #34a853;
+    }
+
+    .status.processing {
+      background: #fef7e0;
+      color: #ea8600;
+      border: 1px solid #fbbc04;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>Zentro Screen Recorder</h1>
+  </div>
+
+  <div class="section">
+    <h3>Record Source</h3>
+    <p style="color: #666; font-size: 12px; margin: 0; line-height: 1.4;">
+      When you start recording, Chrome will open a dialog where you can choose to record a specific tab, window, or your
+      entire screen.
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>Audio Options</h3>
+    <div class="checkbox-group">
+      <div class="checkbox-item">
+        <input type="checkbox" id="micAudio">
+        <label for="micAudio">Include Microphone</label>
+      </div>
+    </div>
+    <small style="color: #666; font-size: 12px; margin-top: 8px; display: block;">
+      <strong>Note:</strong> Tab audio is automatically included when recording tabs. Window and screen recordings do
+      not capture audio.
+    </small>
+  </div>
+
+  <div class="section">
+    <h3>Export Format</h3>
+    <div class="radio-group">
+      <div class="radio-item">
+        <input type="radio" id="webm" name="format" value="webm" checked>
+        <label for="webm">WebM (Instant)</label>
+      </div>
+      <div class="radio-item">
+        <input type="radio" id="mp4" name="format" value="mp4">
+        <label for="mp4">MP4 (Converted)</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>File Name</h3>
+    <div class="filename-section">
+      <input type="text" id="filename" placeholder="my-recording" value="screen-recording">
+      <div class="checkbox-item">
+        <input type="checkbox" id="datePrefix" checked>
+        <label for="datePrefix">Prefix with date (YYYYMMDD-)</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="button-group">
+    <button id="startRecord" class="record-btn">Start Recording</button>
+    <button id="stopRecord" class="stop-btn hidden">Stop Recording</button>
+  </div>
+
+  <div id="status" class="status hidden"></div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
